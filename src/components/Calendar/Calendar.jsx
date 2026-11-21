@@ -29,7 +29,6 @@ function Calendar({ branch, selectedDate, onSelectDate }) {
     }
   }
 
-  // Empty boxes before day 1, so day 1 lands under the right weekday (Monday first)
   const firstDay = new Date(year, month, 1).getDay()
   const blanks = (firstDay + 6) % 7
   const daysInMonth = new Date(year, month + 1, 0).getDate()

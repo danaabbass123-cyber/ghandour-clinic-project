@@ -1,7 +1,6 @@
 import { dayNames, monthNames } from '../../data/schedule'
 import './AppointmentCard.css'
 
-// past = true for visits that already happened (no cancel button)
 function AppointmentCard({ booking, past, onCancel }) {
   const date = booking.dateValue
 

@@ -8,7 +8,6 @@ import schedule, { dayNames, monthNames, formatDate } from '../data/schedule'
 import './Book.css'
 
 function Book({ bookings, setBookings, user }) {
-  // if the patient is signed in, their name and phone are already filled in
   const [name, setName] = useState(user ? user.name : "")
   const [phone, setPhone] = useState(user ? user.phone : "")
   const [branch, setBranch] = useState("")
@@ -32,9 +31,9 @@ function Book({ bookings, setBookings, user }) {
   const dateText = selectedDate ? formatDate(selectedDate) : ""
   const workDay = selectedDate ? schedule.find((s) => s.day === dayNames[selectedDate.getDay()]) : null
   const times = workDay ? workDay.times : []
-  const bookedTimes = bookings// hone staamalna filter kermel nkhale l booking lal branch and date only
+  const bookedTimes = bookings
     .filter((b) => b.branch === branch && b.date === dateText)
-    .map((b) => b.time)//map bas krmel bekhod l time
+    .map((b) => b.time)
 
   function handleConfirm() {
     if (name.trim() === "" || phone.trim() === "") {
@@ -60,7 +59,6 @@ function Book({ bookings, setBookings, user }) {
     setError("")
   }
 
-  // After confirming: only the thank-you card, on a screen that covers the header and footer
   if (confirmed) {
     return (
       <div className="confirm-page">

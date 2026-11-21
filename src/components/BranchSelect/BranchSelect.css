@@ -61,7 +61,6 @@
   }
 }
 
-/* Small version for the admin page */
 .branch-select.compact {
   grid-template-columns: 1fr 1fr;
   gap: 10px;

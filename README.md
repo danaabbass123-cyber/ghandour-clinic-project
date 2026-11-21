@@ -1,16 +1,49 @@
-# React + Vite
+# Ghandour Clinic
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A web app for Ghandour Clinic where patients can book appointments online and staff can manage them from an admin dashboard.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Login / Signup for patients
+- Book an appointment: choose a branch, a date on the calendar, and a time slot
+- Patient information form
+- Account page to view your appointments
+- Admin dashboard with a table of all appointments
 
-## React Compiler
+## Demo
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### Screenshots
 
-## Expanding the Oxlint configuration
+![Home page](screenshots/home.png)
+![Booking page](screenshots/book.png)
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## Installation
+
+### Prerequisites
+- Node.js (version 20 or higher)
+- npm
+
+### Steps
+
+1. Clone the repository
+   ```bash
+   git clone https://github.com/danaabbass123-cyber/ghandour-clinic-project.git
+   ```
+2. Go into the project folder
+   ```bash
+   cd ghandour-clinic-project
+   ```
+3. Install dependencies
+   ```bash
+   npm install
+   ```
+4. Start the development server
+   ```bash
+   npm run dev
+   ```
+
+## Technologies
+
+- React 19
+- React Router
+- Vite

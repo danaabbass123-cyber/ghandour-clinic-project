@@ -25,7 +25,6 @@
   color: white;
 }
 
-/* Already booked: grey and crossed out */
 .slot:disabled {
   border-color: #e6eeee;
   background-color: #f4f6f6;

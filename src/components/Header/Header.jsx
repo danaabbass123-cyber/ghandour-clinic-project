@@ -3,7 +3,6 @@ import logo from '../../assets/logo.png'
 import './Header.css'
 
 function Header({ user }){
-    // "Ali Hassan" -> "AH"
     const initials = user ? user.name.split(" ").map((word) => word[0]).join("").slice(0, 2).toUpperCase() : ""
 
     return(

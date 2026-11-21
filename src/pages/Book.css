@@ -3,7 +3,6 @@
   padding-bottom: 80px;
 }
 
-/* Top band with the title */
 .book-hero {
   text-align: center;
   padding: 60px 80px 110px;
@@ -27,8 +26,6 @@
   font-size: 16px;
 }
 
-/* Two columns: steps on the left, time + summary on the right.
-   The negative margin pulls the cards up over the teal band. */
 .book-layout {
   display: grid;
   grid-template-columns: 1.4fr 1fr;
@@ -88,7 +85,6 @@
   margin-bottom: 14px;
 }
 
-/* Summary card */
 .summary-card {
   background: linear-gradient(135deg, #1f6f6f, #3a9a9a);
   color: white;
@@ -137,8 +133,6 @@
   font-size: 16px;
 }
 
-/* Confirmation screen: "position: fixed" + z-index puts it on top of everything,
-   so the header and footer are hidden behind it */
 .confirm-page {
   position: fixed;
   top: 0;
@@ -226,7 +220,6 @@
   }
 }
 
-/* .red-btn comes from Header.css; these lines make it work on a <button> too */
 .book-page .red-btn {
   border: none;
   cursor: pointer;

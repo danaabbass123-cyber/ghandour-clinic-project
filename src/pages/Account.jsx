@@ -10,11 +10,9 @@ const reasons = [
 ]
 
 function Account({ users, setUsers, user, setUser, bookings, setBookings }) {
-  // Did the booking page send us here?
   const location = useLocation()
   const fromBook = location.state ? location.state.from === "/book" : false
 
-  // Not signed in: show the sign in / sign up page
   if (user === null) {
     return (
       <main className="account-page">
@@ -50,7 +48,6 @@ function Account({ users, setUsers, user, setUser, bookings, setBookings }) {
     )
   }
 
-  // Signed in: only this patient's bookings, split into upcoming and past
   const today = new Date()
   today.setHours(0, 0, 0, 0)
   const mine = bookings.filter((b) => b.phone === user.phone)

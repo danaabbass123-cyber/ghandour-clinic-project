@@ -12,7 +12,6 @@ export const monthNames = ["January", "February", "March", "April", "May", "June
 
 export default schedule
 
-//hawalet l date la text.
 export function formatDate(date) {
   return dayNames[date.getDay()] + " " + date.getDate() + " " + monthNames[date.getMonth()] + " " + date.getFullYear()
 }

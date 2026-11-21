@@ -6,7 +6,6 @@ import './AuthForm.css'
 function AuthForm({ users, setUsers, setUser }) {
   const [tab, setTab] = useState("in")
   const navigate = useNavigate()
-  // If we were sent here from the booking page, go back there after signing in
   const location = useLocation()
   const goBackTo = location.state ? location.state.from : null
 
@@ -17,21 +16,17 @@ function AuthForm({ users, setUsers, setUser }) {
     }
   }
 
-  // Sign in form: phone + password
   const signIn = useForm(
     { phone: "", password: "" },
     async (values) => {
-      // find the user with this phone AND this password
       const found = users.find((u) => u.phone === values.phone.trim() && u.password === values.password)
       if (!found) {
         throw new Error("Wrong phone number or password.")
       }
       finishSignIn(found)
-      //later call the apis
     }
   )
 
-  // Sign up form: name + phone + password twice
   const signUp = useForm(
     { name: "", phone: "", password: "", password2: "" },
     async (values) => {
@@ -47,7 +42,6 @@ function AuthForm({ users, setUsers, setUser }) {
       const newUser = { name: values.name.trim(), phone: values.phone.trim(), password: values.password }
       setUsers([...users, newUser])
       finishSignIn(newUser)
-      //later call the apis
     }
   )
 

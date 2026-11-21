@@ -49,7 +49,6 @@
   color: #264b48;
 }
 
-/* Sign in / sign up view */
 .auth-layout {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -97,7 +96,6 @@
   font-size: 14px;
 }
 
-/* Signed in view */
 .account-layout {
   display: grid;
   grid-template-columns: 1fr 380px;

@@ -15,7 +15,6 @@ function Admin({ bookings, setBookings }) {
   const [message, setMessage] = useState("")
   const [isError, setIsError] = useState(false)
 
-  // The open days for the chosen branch in the next 5 weeks
   const today = new Date()
   today.setHours(0, 0, 0, 0)
   const openDays = []
@@ -27,14 +26,12 @@ function Admin({ bookings, setBookings }) {
     }
   }
 
-  // The times of the chosen day, and which ones are already taken
   const chosenDay = openDays.find((d) => d.text === dateText)
   const times = chosenDay ? chosenDay.times : []
   const bookedTimes = bookings
     .filter((b) => b.branch === branch && b.date === dateText)
     .map((b) => b.time)
 
-  // Numbers for the stats cards
   const total = bookings.length
   const nabatieh = bookings.filter((b) => b.branch === "Nabatieh").length
   const ghaziyeh = bookings.filter((b) => b.branch === "Ghaziyeh").length

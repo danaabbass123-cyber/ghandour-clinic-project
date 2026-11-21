@@ -5,7 +5,6 @@ const branches = [
   { name: "Ghaziyeh", days: "Tuesday, Wednesday & Thursday", short: "Tue, Wed, Thu" },
 ]
 
-// compact = small cards without the pin (used on the admin page)
 function BranchSelect({ branch, onSelectBranch, compact }) {
   return (
     <div className={compact ? "branch-select compact" : "branch-select"}>

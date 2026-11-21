@@ -1,0 +1,71 @@
+.filters {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+.filter-btn {
+  padding: 8px 18px;
+  border-radius: 30px;
+  border: 2px solid #264b48;
+  background-color: white;
+  color: #264b48;
+  font-family: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+.filter-btn.active {
+  background-color: #264b48;
+  color: white;
+}
+.appointments-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.appointments-table th {
+  text-align: left;
+  color: #5d6b6b;
+  font-weight: 500;
+  font-size: 13px;
+  padding: 10px 8px;
+  border-bottom: 1px solid #e3ecea;
+}
+.appointments-table td {
+  padding: 13px 8px;
+  border-bottom: 1px solid #f0f4f3;
+}
+.appointments-table td b {
+  font-weight: 500;
+}
+.source {
+  font-size: 12px;
+  padding: 3px 10px;
+  border-radius: 20px;
+}
+.source.online {
+  background-color: #eaf3f1;
+  color: #264b48;
+}
+.source.manual {
+  background-color: #fdeceb;
+  color: #a32d36;
+}
+.cancel-btn {
+  border: 1px solid #f1c3c6;
+  background-color: white;
+  color: #e63946;
+  border-radius: 20px;
+  padding: 5px 14px;
+  font-family: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.cancel-btn:hover {
+  background-color: #fdeceb;
+}
+.table-empty {
+  text-align: center;
+  color: #5d6b6b;
+  padding: 30px;
+}

@@ -1,0 +1,28 @@
+.service-card {
+    border: 1px solid #e3ecea;
+    border-radius: 18px;
+    padding: 30px 24px;
+    text-align: center;
+}
+.service-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background-color: #eaf3f1;
+    color: #264b48;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 16px;
+    font-size: 26px;
+}
+.service-card h3 {
+    font-size: 17px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+.service-card p {
+    font-size: 14px;
+    color: #5d6b6b;
+    line-height: 1.6;
+}

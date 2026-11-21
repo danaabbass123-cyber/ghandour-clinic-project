@@ -1,0 +1,118 @@
+import { Link, useLocation } from 'react-router-dom'
+import AuthForm from '../components/AuthForm/AuthForm'
+import AppointmentCard from '../components/AppointmentCard/AppointmentCard'
+import './Account.css'
+
+const reasons = [
+  { icon: "⚡", title: "Book faster", text: "Your name and phone are filled in for you." },
+  { icon: "📅", title: "See your appointments", text: "Upcoming and past visits, all in one list." },
+  { icon: "✕", title: "Cancel easily", text: "Can't make it? Cancel in one click." },
+]
+
+function Account({ users, setUsers, user, setUser, bookings, setBookings }) {
+  // Did the booking page send us here?
+  const location = useLocation()
+  const fromBook = location.state ? location.state.from === "/book" : false
+
+  // Not signed in: show the sign in / sign up page
+  if (user === null) {
+    return (
+      <main className="account-page">
+        <section className="account-banner">
+          <div>
+            <span className="account-tag">Patient account</span>
+            <h1>Welcome to <em>your</em> clinic</h1>
+            <p>
+              {fromBook
+                ? "Please sign in or create an account to book your appointment."
+                : "Sign in to book faster and see all your appointments in one place."}
+            </p>
+          </div>
+        </section>
+
+        <div className="auth-layout">
+          <AuthForm users={users} setUsers={setUsers} setUser={setUser} />
+
+          <div className="why-card">
+            <h2>Why create an account?</h2>
+            {reasons.map((reason) => (
+              <div className="why-item" key={reason.title}>
+                <div className="why-icon">{reason.icon}</div>
+                <div>
+                  <b>{reason.title}</b>
+                  <span>{reason.text}</span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </main>
+    )
+  }
+
+  // Signed in: only this patient's bookings, split into upcoming and past
+  const today = new Date()
+  today.setHours(0, 0, 0, 0)
+  const mine = bookings.filter((b) => b.phone === user.phone)
+  const upcoming = mine.filter((b) => b.dateValue > today).sort((a, b) => a.dateValue - b.dateValue)
+  const past = mine.filter((b) => b.dateValue <= today).sort((a, b) => b.dateValue - a.dateValue)
+  const firstName = user.name.split(" ")[0]
+
+  function cancelBooking(id) {
+    setBookings(bookings.filter((b) => b.id !== id))
+  }
+
+  return (
+    <main className="account-page">
+      <section className="account-banner">
+        <div>
+          <span className="account-tag">My account</span>
+          <h1>Welcome back, <em>{firstName}</em></h1>
+          <p>Here are all the appointments you've made with us.</p>
+        </div>
+        <div className="account-stats">
+          <div className="account-stat"><small>Upcoming</small><b>{upcoming.length}</b></div>
+          <div className="account-stat"><small>Past visits</small><b>{past.length}</b></div>
+        </div>
+      </section>
+
+      <div className="account-layout">
+        <div className="account-card">
+          <div className="account-title">
+            <span className="account-number">1</span>
+            <h3>My appointments</h3>
+          </div>
+
+          <p className="account-sub first">Upcoming</p>
+          {upcoming.length > 0 ? (
+            upcoming.map((b) => <AppointmentCard key={b.id} booking={b} past={false} onCancel={cancelBooking} />)
+          ) : (
+            <p className="account-empty">No upcoming appointments.</p>
+          )}
+
+          <p className="account-sub">Past visits</p>
+          {past.length > 0 ? (
+            past.map((b) => <AppointmentCard key={b.id} booking={b} past={true} />)
+          ) : (
+            <p className="account-empty">No past visits yet.</p>
+          )}
+        </div>
+
+        <div>
+          <div className="new-book-card">
+            <h3>Book a new appointment</h3>
+            <p>Your details are already filled in. You only need to choose the branch, day and time.</p>
+            <div className="filled">
+              <div className="filled-row"><span>Name</span><span>{user.name}</span></div>
+              <div className="filled-row"><span>Phone</span><span>{user.phone}</span></div>
+            </div>
+            <Link className="red-btn" to="/book">Book now</Link>
+          </div>
+          <button className="outline-btn logout-btn" onClick={() => setUser(null)}>Log out</button>
+        </div>
+      </div>
+    </main>
+  )
+}
+
+export default Account

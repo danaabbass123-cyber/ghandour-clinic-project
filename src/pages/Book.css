@@ -1,0 +1,234 @@
+.book-page {
+  background-color: #f7fafa;
+  padding-bottom: 80px;
+}
+
+/* Top band with the title */
+.book-hero {
+  text-align: center;
+  padding: 60px 80px 110px;
+  background-color: #e8f5f4;
+}
+
+.book-hero h1 {
+  font-size: 44px;
+  font-weight: 600;
+  color: #1f6f6f;
+  margin-bottom: 10px;
+}
+
+.book-hero h1 em {
+  font-style: normal;
+  color: #e63946;
+}
+
+.book-hero p {
+  color: #5d6b6b;
+  font-size: 16px;
+}
+
+/* Two columns: steps on the left, time + summary on the right.
+   The negative margin pulls the cards up over the teal band. */
+.book-layout {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 24px;
+  align-items: start;
+  margin: -70px 80px 0;
+}
+
+.book-steps,
+.book-side {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.book-side {
+  position: sticky;
+  top: 24px;
+}
+
+.step-card {
+  background-color: white;
+  border-radius: 24px;
+  padding: 28px;
+  box-shadow: 0 10px 30px rgba(31, 111, 111, 0.08);
+}
+
+.step-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.step-title h3 {
+  font-size: 18px;
+  font-weight: 600;
+  color: #1e2a2a;
+}
+
+.step-number {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: #3a9a9a;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.hint {
+  font-size: 14px;
+  color: #5d6b6b;
+  margin-bottom: 14px;
+}
+
+/* Summary card */
+.summary-card {
+  background: linear-gradient(135deg, #1f6f6f, #3a9a9a);
+  color: white;
+  border-radius: 24px;
+  padding: 28px;
+  box-shadow: 0 10px 30px rgba(31, 111, 111, 0.25);
+}
+
+.summary-card h3 {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  font-size: 15px;
+}
+
+.summary-row span {
+  opacity: 0.8;
+}
+
+.summary-row b {
+  font-weight: 500;
+  text-align: right;
+}
+
+.error {
+  margin-top: 16px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background-color: white;
+  color: #e63946;
+  font-size: 14px;
+}
+
+.confirm-btn {
+  width: 100%;
+  margin-top: 20px;
+  padding: 14px;
+  font-size: 16px;
+}
+
+/* Confirmation screen: "position: fixed" + z-index puts it on top of everything,
+   so the header and footer are hidden behind it */
+.confirm-page {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 100;
+  overflow-y: auto;
+  background-color: #eaf3f1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.confirm-card {
+  width: 100%;
+  max-width: 560px;
+  background-color: white;
+  border-radius: 28px;
+  padding: 50px 40px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(31, 111, 111, 0.1);
+}
+
+.confirm-check {
+  width: 80px;
+  height: 80px;
+  margin: 0 auto 20px;
+  border-radius: 50%;
+  background-color: #3a9a9a;
+  color: white;
+  font-size: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 0 10px #e8f5f4;
+}
+
+.confirm-card h2 {
+  font-size: 30px;
+  color: #1f6f6f;
+  margin-bottom: 12px;
+}
+
+.confirm-card p {
+  color: #5d6b6b;
+  line-height: 1.7;
+}
+
+.confirm-card b {
+  color: #1e2a2a;
+}
+
+.confirm-note {
+  font-size: 14px;
+  margin: 10px 0 28px;
+}
+
+@media (max-width: 900px) {
+  .book-hero {
+    padding: 40px 16px 100px;
+  }
+
+  .book-hero h1 {
+    font-size: 32px;
+  }
+
+  .book-layout {
+    grid-template-columns: 1fr;
+    margin: -70px 16px 0;
+  }
+
+  .book-side {
+    position: static;
+  }
+
+  .step-card,
+  .summary-card {
+    padding: 20px;
+  }
+
+  .confirm-card {
+    padding: 40px 20px;
+  }
+}
+
+/* .red-btn comes from Header.css; these lines make it work on a <button> too */
+.book-page .red-btn {
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+}

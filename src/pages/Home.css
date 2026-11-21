@@ -1,0 +1,133 @@
+.hero {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    align-items: center;
+    gap: 60px;
+    padding: 80px;
+    background-color: #eaf3f1;
+}
+.hero-tag {
+    display: inline-block;
+    background-color: white;
+    color: #264b48;
+    font-size: 13px;
+    padding: 6px 14px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+}
+.hero h1 {
+    font-size: 52px;
+    line-height: 1.15;
+    font-weight: 600;
+    color: #264b48;
+    margin-bottom: 18px;
+}
+.red-word {
+    color: #e63946;
+}
+.hero p {
+    font-size: 17px;
+    color: #5d6b6b;
+    line-height: 1.7;
+    margin-bottom: 32px;
+    max-width: 480px;
+}
+.hero-buttons {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+.outline-btn {
+    display: inline-block;
+    padding: 10px 24px;
+    border: 2px solid #264b48;
+    border-radius: 30px;
+    color: #264b48;
+    font-size: 15px;
+    font-weight: 500;
+    text-decoration: none;
+}
+.outline-btn:hover {
+    background-color: #264b48;
+    color: white;
+}
+.hero-photo {
+    height: 400px;
+    border-radius: 200px 200px 24px 24px;
+    background-color: white;
+    border: 3px solid #264b48;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #264b48;
+}
+
+.services {
+    padding: 80px;
+    text-align: center;
+}
+.services h2 {
+    font-size: 34px;
+    font-weight: 600;
+    color: #264b48;
+}
+.services > p {
+    color: #5d6b6b;
+    margin-top: 8px;
+}
+.red-line {
+    width: 60px;
+    height: 3px;
+    background-color: #e63946;
+    margin: 14px auto 44px;
+}
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+}
+
+.cta {
+    margin: 0 80px 80px;
+    background-color: #264b48;
+    border-radius: 24px;
+    padding: 50px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    color: white;
+}
+.cta h2 {
+    font-size: 30px;
+    font-weight: 600;
+}
+.cta p {
+    color: #d6e6e4;
+    margin-top: 6px;
+}
+
+@media (max-width: 768px) {
+    .hero {
+        grid-template-columns: 1fr;
+        padding: 40px 20px;
+    }
+    .hero h1 {
+        font-size: 36px;
+    }
+    .hero-photo {
+        height: 280px;
+    }
+    .services {
+        padding: 50px 20px;
+    }
+    .services-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+    .cta {
+        flex-direction: column;
+        text-align: center;
+        margin: 0 20px 50px;
+        padding: 36px 24px;
+    }
+}

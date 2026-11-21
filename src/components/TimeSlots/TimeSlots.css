@@ -1,0 +1,35 @@
+.time-slots {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.slot {
+  padding: 12px 0;
+  border: 1.5px solid #3a9a9a;
+  border-radius: 12px;
+  background-color: white;
+  color: #1f6f6f;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.slot:hover {
+  background-color: #e8f5f4;
+}
+
+.slot.selected {
+  background-color: #3a9a9a;
+  color: white;
+}
+
+/* Already booked: grey and crossed out */
+.slot:disabled {
+  border-color: #e6eeee;
+  background-color: #f4f6f6;
+  color: #b4c0c0;
+  text-decoration: line-through;
+  cursor: not-allowed;
+}

@@ -1,0 +1,141 @@
+.admin-banner {
+  background-color: #eaf3f1;
+  padding: 44px 80px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 30px;
+}
+.admin-tag {
+  display: inline-block;
+  background-color: white;
+  color: #264b48;
+  font-size: 13px;
+  padding: 6px 14px;
+  border-radius: 20px;
+  margin-bottom: 14px;
+}
+.admin-banner h1 {
+  font-size: 40px;
+  font-weight: 600;
+  color: #264b48;
+}
+.admin-banner h1 em {
+  font-style: normal;
+  color: #e63946;
+}
+.admin-banner p {
+  color: #5d6b6b;
+  margin-top: 6px;
+}
+.admin-stats {
+  display: flex;
+  gap: 14px;
+}
+.stat-card {
+  background-color: white;
+  border-radius: 16px;
+  padding: 16px 22px;
+  min-width: 130px;
+}
+.stat-card small {
+  color: #5d6b6b;
+  font-size: 13px;
+}
+.stat-card b {
+  display: block;
+  font-size: 28px;
+  font-weight: 600;
+  color: #264b48;
+}
+
+.admin-layout {
+  display: grid;
+  grid-template-columns: 1fr 400px;
+  gap: 28px;
+  padding: 40px 80px 70px;
+  align-items: start;
+}
+.admin-card {
+  border: 1px solid #e3ecea;
+  border-radius: 18px;
+  padding: 26px;
+}
+.admin-card-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.admin-number {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background-color: #264b48;
+  color: white;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.admin-card-title h3 {
+  font-size: 19px;
+  font-weight: 600;
+  color: #264b48;
+}
+.admin-hint {
+  font-size: 13px;
+  color: #5d6b6b;
+  margin-bottom: 16px;
+}
+.admin-label {
+  font-size: 13px;
+  color: #5d6b6b;
+  margin: 16px 0 6px;
+}
+.admin-select {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1px solid #cfdcdc;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 15px;
+  background-color: white;
+}
+.admin-select:focus {
+  outline: none;
+  border-color: #264b48;
+}
+.admin-add-btn {
+  width: 100%;
+  margin-top: 20px;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+}
+.admin-msg {
+  font-size: 13px;
+  margin-top: 10px;
+}
+.admin-msg.error {
+  color: #e63946;
+}
+.admin-msg.ok {
+  color: #3a7a74;
+}
+
+@media (max-width: 900px) {
+  .admin-banner {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 30px 20px;
+  }
+  .admin-layout {
+    grid-template-columns: 1fr;
+    padding: 30px 20px;
+  }
+  .appointments-table {
+    display: block;
+    overflow-x: auto;
+  }
+}

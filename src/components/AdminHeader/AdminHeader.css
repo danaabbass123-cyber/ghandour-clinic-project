@@ -1,0 +1,51 @@
+.admin-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 80px;
+    border-bottom: 1px solid #eef2f2;
+    background-color: white;
+}
+.admin-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.admin-logo {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+.admin-name {
+    font-size: 18px;
+    font-weight: 600;
+    color: #264b48;
+    letter-spacing: 0.5px;
+}
+.admin-badge {
+    background-color: #264b48;
+    color: white;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 6px 18px;
+    border-radius: 20px;
+    margin-left: 6px;
+}
+.logout-link {
+    color: #5d6b6b;
+    font-size: 15px;
+    text-decoration: none;
+}
+.logout-link:hover {
+    color: #e63946;
+}
+
+@media (max-width: 768px) {
+    .admin-header {
+        padding: 14px 20px;
+    }
+    .admin-name {
+        font-size: 15px;
+    }
+}

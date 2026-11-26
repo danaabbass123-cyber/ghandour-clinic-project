@@ -1,13 +1,14 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import PatientForm from '../components/PatientForm/PatientForm'
 import BranchSelect from '../components/BranchSelect/BranchSelect'
 import Calendar from '../components/Calendar/Calendar'
 import TimeSlots from '../components/TimeSlots/TimeSlots'
-import schedule, { dayNames, monthNames, formatDate } from '../data/schedule'
+import { dayNames, monthNames, formatDate } from '../data/schedule'
+import { getAvailableDays, getBookedTimes, addBooking } from '../utils/storageUtils'
 import './Book.css'
 
-function Book({ bookings, setBookings, user }) {
+function Book({ user }) {
   const [name, setName] = useState(user ? user.name : "")
   const [phone, setPhone] = useState(user ? user.phone : "")
   const [branch, setBranch] = useState("")
@@ -15,8 +16,29 @@ function Book({ bookings, setBookings, user }) {
   const [selectedTime, setSelectedTime] = useState("")
   const [confirmed, setConfirmed] = useState(null)
   const [error, setError] = useState("")
+  const [availableDays, setAvailableDays] = useState([])
+  const [bookedTimes, setBookedTimes] = useState([])
 
-  
+  // 1- on mount: get the available days to display them in the calendar
+  useEffect(() => {
+    setAvailableDays(getAvailableDays())
+  }, [])
+
+  // 2- once the user clicks on a day: check the times available in this day
+  useEffect(() => {
+    if (selectedDate === null) {
+      setBookedTimes([])
+      return
+    }
+    setBookedTimes(getBookedTimes(branch, formatDate(selectedDate)))
+  }, [selectedDate, branch])
+
+  // 3- once the user books: save the data of the booking in the database
+  useEffect(() => {
+    if (confirmed === null) return
+    addBooking(confirmed)
+  }, [confirmed])
+
   function chooseBranch(newBranch) {
     setBranch(newBranch)
     setSelectedDate(null)
@@ -29,11 +51,8 @@ function Book({ bookings, setBookings, user }) {
   }
 
   const dateText = selectedDate ? formatDate(selectedDate) : ""
-  const workDay = selectedDate ? schedule.find((s) => s.day === dayNames[selectedDate.getDay()]) : null
+  const workDay = selectedDate ? availableDays.find((s) => s.day === dayNames[selectedDate.getDay()]) : null
   const times = workDay ? workDay.times : []
-  const bookedTimes = bookings
-    .filter((b) => b.branch === branch && b.date === dateText)
-    .map((b) => b.time)
 
   function handleConfirm() {
     if (name.trim() === "" || phone.trim() === "") {
@@ -54,7 +73,6 @@ function Book({ bookings, setBookings, user }) {
     }
 
     const newBooking = { id: Date.now(), name, phone, branch, date: dateText, dateValue: selectedDate, time: selectedTime, source: "Online" }
-    setBookings([...bookings, newBooking])
     setConfirmed(newBooking)
     setError("")
   }
@@ -107,7 +125,7 @@ function Book({ bookings, setBookings, user }) {
                 <h3>Pick a day</h3>
               </div>
               {branch === "" ? <p className="hint">Choose a branch first to see the open days.</p> : null}
-              <Calendar branch={branch} selectedDate={selectedDate} onSelectDate={chooseDate} />
+              <Calendar availableDays={availableDays} branch={branch}selectedDate={selectedDate} onSelectDate={chooseDate} />
             </div>
           </div>
 

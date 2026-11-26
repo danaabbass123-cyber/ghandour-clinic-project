@@ -1,6 +1,8 @@
+import { useState, useEffect } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import AuthForm from '../components/AuthForm/AuthForm'
 import AppointmentCard from '../components/AppointmentCard/AppointmentCard'
+import { getUserBookings, deleteBooking } from '../utils/storageUtils'
 import './Account.css'
 
 const reasons = [
@@ -9,9 +11,16 @@ const reasons = [
   { icon: "✕", title: "Cancel easily", text: "Can't make it? Cancel in one click." },
 ]
 
-function Account({ users, setUsers, user, setUser, bookings, setBookings }) {
+function Account({ users, setUsers, user, setUser }) {
   const location = useLocation()
   const fromBook = location.state ? location.state.from === "/book" : false
+  const [mine, setMine] = useState([])
+
+  // my booking - 1: get the bookings of this user from the database
+  useEffect(() => {
+    if (user === null) return
+    setMine(getUserBookings(user.phone))
+  }, [user])
 
   if (user === null) {
     return (
@@ -50,13 +59,13 @@ function Account({ users, setUsers, user, setUser, bookings, setBookings }) {
 
   const today = new Date()
   today.setHours(0, 0, 0, 0)
-  const mine = bookings.filter((b) => b.phone === user.phone)
   const upcoming = mine.filter((b) => b.dateValue > today).sort((a, b) => a.dateValue - b.dateValue)
   const past = mine.filter((b) => b.dateValue <= today).sort((a, b) => b.dateValue - a.dateValue)
   const firstName = user.name.split(" ")[0]
 
   function cancelBooking(id) {
-    setBookings(bookings.filter((b) => b.id !== id))
+    deleteBooking(id)
+    setMine(mine.filter((b) => b.id !== id))
   }
 
   return (

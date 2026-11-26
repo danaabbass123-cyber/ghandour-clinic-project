@@ -1,12 +1,20 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import PatientForm from '../components/PatientForm/PatientForm'
 import BranchSelect from '../components/BranchSelect/BranchSelect'
 import TimeSlots from '../components/TimeSlots/TimeSlots'
 import AppointmentsTable from '../components/AppointmentsTable/AppointmentsTable'
 import schedule, { dayNames, formatDate } from '../data/schedule'
+import { getBookings, addBooking, deleteBooking } from '../utils/storageUtils'
 import './Admin.css'
 
-function Admin({ bookings, setBookings }) {
+function Admin() {
+  const [bookings, setBookings] = useState([])
+
+  // the admin needs all the bookings, so it gets them from the database on mount
+  useEffect(() => {
+    setBookings(getBookings())
+  }, [])
+
   const [name, setName] = useState("")
   const [phone, setPhone] = useState("")
   const [branch, setBranch] = useState("")
@@ -49,6 +57,7 @@ function Admin({ bookings, setBookings }) {
   }
 
   function cancelBooking(id) {
+    deleteBooking(id)
     setBookings(bookings.filter((b) => b.id !== id))
   }
 
@@ -76,6 +85,7 @@ function Admin({ bookings, setBookings }) {
     }
 
     const newBooking = { id: Date.now(), name, phone, branch, date: dateText, dateValue: chosenDay.date, time: selectedTime, source: "Manual" }
+    addBooking(newBooking)
     setBookings([...bookings, newBooking])
     setMessage("Appointment added for " + name + ".")
     setIsError(false)

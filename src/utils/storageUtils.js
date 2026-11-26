@@ -1,3 +1,5 @@
+import schedule from "../data/schedule"
+
 export const saveBookings = (bookings) => {
   localStorage.setItem('bookings', JSON.stringify(bookings))
 }
@@ -9,6 +11,33 @@ export const getBookings = () => {
   }
   return JSON.parse(bookings).map((b) => ({ ...b, dateValue: new Date(b.dateValue) }));
 };
+
+// Book page - step 1: the days the clinic is open (and their times)
+export const getAvailableDays = () => {
+  return schedule
+}
+
+// Book page - step 2: the times already booked on this day, so the rest are available
+export const getBookedTimes = (branch, date) => {
+  return getBookings()
+    .filter((b) => b.branch === branch && b.date === date)
+    .map((b) => b.time)
+}
+
+// Book page - step 3: save one new booking
+export const addBooking = (booking) => {
+  saveBookings([...getBookings(), booking])
+}
+
+// My bookings: only the bookings of this user
+export const getUserBookings = (phone) => {
+  return getBookings().filter((b) => b.phone === phone)
+}
+
+// Cancel one booking
+export const deleteBooking = (id) => {
+  saveBookings(getBookings().filter((b) => b.id !== id))
+}
 
 const demoUser = { name: "Ali Hassan", phone: "70 123 456", password: "1234" }
 

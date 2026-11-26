@@ -1,10 +1,10 @@
 import { useState } from 'react'
-import schedule, { dayNames, monthNames } from '../../data/schedule'
+import { dayNames, monthNames } from '../../data/schedule'
 import './Calendar.css'
 
 const weekDays = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
 
-function Calendar({ branch, selectedDate, onSelectDate }) {
+function Calendar({ availableDays, branch, selectedDate, onSelectDate }) {
   const today = new Date()
   today.setHours(0, 0, 0, 0)
 
@@ -60,7 +60,7 @@ function Calendar({ branch, selectedDate, onSelectDate }) {
           if (date === null) {
             return <span key={index}></span>
           }
-          const workDay = schedule.find((s) => s.day === dayNames[date.getDay()])
+          const workDay = availableDays.find((s) => s.day === dayNames[date.getDay()])
           const isOpen = workDay && workDay.branch === branch && date > today
           const isSelected = selectedDate && selectedDate.toDateString() === date.toDateString()
           return (

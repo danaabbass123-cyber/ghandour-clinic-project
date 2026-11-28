@@ -33,6 +33,13 @@ function AuthForm({ users, setUsers, setUser }) {
       if (values.name.trim() === "" || values.phone.trim() === "") {
         throw new Error("Fill in all the fields.")
       }
+      if (!/^\+[1-9]\d{7,14}$/.test(values.phone.trim())) {
+        throw new Error("Use the international format for your phone number, e.g. +96170123456")
+      }
+      const p = values.password
+      if (p.length < 8 || !/[a-z]/.test(p) || !/[A-Z]/.test(p) || !/[0-9]/.test(p) || !/[^A-Za-z0-9]/.test(p)) {
+        throw new Error("Your password needs at least 8 characters, with lowercase, uppercase, a number and a special character.")
+      }
       if (values.password !== values.password2) {
         throw new Error("The passwords don't match.")
       }
@@ -55,7 +62,7 @@ function AuthForm({ users, setUsers, setUser }) {
       {tab === "in" ? (
         <form onSubmit={signIn.handleSubmit}>
           <label className="auth-field">Phone number
-            <input name="phone" value={signIn.values.phone} onChange={signIn.handleChange} placeholder="70 123 456" required />
+            <input name="phone" value={signIn.values.phone} onChange={signIn.handleChange} placeholder="+96170123456" required />
           </label>
           <label className="auth-field">Password
             <input type="password" name="password" value={signIn.values.password} onChange={signIn.handleChange} placeholder="Your password" required />
@@ -64,7 +71,7 @@ function AuthForm({ users, setUsers, setUser }) {
             {signIn.loading ? "Signing in..." : "Sign in"}
           </button>
           <p className="auth-msg">{signIn.error}</p>
-          <p className="auth-demo">Try it: phone <b>70 123 456</b>, password <b>1234</b></p>
+          <p className="auth-demo">Try it: phone <b>+96170123456</b>, password <b>Abc@1234</b></p>
         </form>
       ) : (
         <form onSubmit={signUp.handleSubmit}>
@@ -72,7 +79,7 @@ function AuthForm({ users, setUsers, setUser }) {
             <input name="name" value={signUp.values.name} onChange={signUp.handleChange} placeholder="Ali Hassan" required />
           </label>
           <label className="auth-field">Phone number
-            <input name="phone" value={signUp.values.phone} onChange={signUp.handleChange} placeholder="70 123 456" required />
+            <input name="phone" value={signUp.values.phone} onChange={signUp.handleChange} placeholder="+96170123456" required />
           </label>
           <div className="auth-two">
             <label className="auth-field">Password

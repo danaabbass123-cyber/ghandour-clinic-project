@@ -39,7 +39,7 @@ export const deleteBooking = (id) => {
   saveBookings(getBookings().filter((b) => b.id !== id))
 }
 
-const demoUser = { name: "Ali Hassan", phone: "70 123 456", password: "1234" }
+const demoUser = { name: "Ali Hassan", phone: "+96170123456", password: "Abc@1234" }
 
 export const saveUsers = (users) => {
   localStorage.setItem('users', JSON.stringify(users))

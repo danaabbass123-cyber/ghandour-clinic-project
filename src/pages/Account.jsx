@@ -16,7 +16,7 @@ function Account({ users, setUsers, user, setUser }) {
   const fromBook = location.state ? location.state.from === "/book" : false
   const [mine, setMine] = useState([])
 
-  // my booking - 1: get the bookings of this user from the database
+  // getting my app from db
   useEffect(() => {
     if (user === null) return
     setMine(getUserBookings(user.phone))

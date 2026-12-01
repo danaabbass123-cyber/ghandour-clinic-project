@@ -19,12 +19,12 @@ function Book({ user }) {
   const [availableDays, setAvailableDays] = useState([])
   const [bookedTimes, setBookedTimes] = useState([])
 
-  // 1- on mount: get the available days to display them in the calendar
+  // 1- on mount
   useEffect(() => {
     setAvailableDays(getAvailableDays())
   }, [])
 
-  // 2- once the user clicks on a day: check the times available in this day
+  // 2-
   useEffect(() => {
     if (selectedDate === null) {
       setBookedTimes([])
@@ -33,7 +33,7 @@ function Book({ user }) {
     setBookedTimes(getBookedTimes(branch, formatDate(selectedDate)))
   }, [selectedDate, branch])
 
-  // 3- once the user books: save the data of the booking in the database
+  // 3- 
   useEffect(() => {
     if (confirmed === null) return
     addBooking(confirmed)

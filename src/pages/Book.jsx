@@ -4,8 +4,8 @@ import PatientForm from '../components/PatientForm/PatientForm'
 import BranchSelect from '../components/BranchSelect/BranchSelect'
 import Calendar from '../components/Calendar/Calendar'
 import TimeSlots from '../components/TimeSlots/TimeSlots'
-import { dayNames, monthNames, formatDate } from '../data/schedule'
-import { getAvailableDays, getBookedTimes, addBooking } from '../utils/storageUtils'
+import { formatDate, toDayString } from '../data/schedule'
+import { getBranchAppointments, addBooking } from '../utils/storageUtils'
 import './Book.css'
 
 function Book({ user }) {
@@ -16,28 +16,23 @@ function Book({ user }) {
   const [selectedTime, setSelectedTime] = useState("")
   const [confirmed, setConfirmed] = useState(null)
   const [error, setError] = useState("")
-  const [availableDays, setAvailableDays] = useState([])
-  const [bookedTimes, setBookedTimes] = useState([])
+  const [appointments, setAppointments] = useState([])
+  const [saving, setSaving] = useState(false)
 
-  // 1- on mount
-  useEffect(() => {
-    setAvailableDays(getAvailableDays())
-  }, [])
-
-  // 2-
-  useEffect(() => {
-    if (selectedDate === null) {
-      setBookedTimes([])
+  // get the appointments of the chosen branch from the database
+  function loadAppointments(theBranch) {
+    if (theBranch === "") {
+      setAppointments([])
       return
     }
-    setBookedTimes(getBookedTimes(branch, formatDate(selectedDate)))
-  }, [selectedDate, branch])
+    getBranchAppointments(theBranch)
+      .then((list) => setAppointments(list))
+      .catch((err) => setError("Could not load the appointments: " + err.message))
+  }
 
-  // 3- 
   useEffect(() => {
-    if (confirmed === null) return
-    addBooking(confirmed)
-  }, [confirmed])
+    loadAppointments(branch)
+  }, [branch])
 
   function chooseBranch(newBranch) {
     setBranch(newBranch)
@@ -51,10 +46,16 @@ function Book({ user }) {
   }
 
   const dateText = selectedDate ? formatDate(selectedDate) : ""
-  const workDay = selectedDate ? availableDays.find((s) => s.day === dayNames[selectedDate.getDay()]) : null
-  const times = workDay ? workDay.times : []
 
-  function handleConfirm() {
+  // the days that still have at least one free appointment (for the calendar)
+  const openDays = appointments.filter((a) => !a.isBooked).map((a) => a.day)
+
+  // the appointments of the chosen day (for the time buttons)
+  const dayAppointments = selectedDate ? appointments.filter((a) => a.day === toDayString(selectedDate)) : []
+  const times = dayAppointments.map((a) => a.time)
+  const bookedTimes = dayAppointments.filter((a) => a.isBooked).map((a) => a.time)
+
+  async function handleConfirm() {
     if (name.trim() === "" || phone.trim() === "") {
       setError("Please enter your name and phone number.")
       return
@@ -72,9 +73,21 @@ function Book({ user }) {
       return
     }
 
-    const newBooking = { id: Date.now(), name, phone, branch, date: dateText, dateValue: selectedDate, time: selectedTime, source: "Online" }
-    setConfirmed(newBooking)
-    setError("")
+    const appointment = dayAppointments.find((a) => a.time === selectedTime)
+
+    try {
+      setSaving(true)
+      // save the booking in the database
+      await addBooking(appointment.id, user.id)
+      setConfirmed({ name, phone, branch, date: dateText, time: selectedTime })
+      setError("")
+    } catch (err) {
+      // e.g. someone else booked this time a moment ago
+      setError(err.message)
+      loadAppointments(branch)
+    } finally {
+      setSaving(false)
+    }
   }
 
   if (confirmed) {
@@ -125,7 +138,7 @@ function Book({ user }) {
                 <h3>Pick a day</h3>
               </div>
               {branch === "" ? <p className="hint">Choose a branch first to see the open days.</p> : null}
-              <Calendar availableDays={availableDays} branch={branch}selectedDate={selectedDate} onSelectDate={chooseDate} />
+              <Calendar openDays={openDays} selectedDate={selectedDate} onSelectDate={chooseDate} />
             </div>
           </div>
 
@@ -154,7 +167,9 @@ function Book({ user }) {
 
               {error ? <p className="error">{error}</p> : null}
 
-              <button className="red-btn confirm-btn" onClick={handleConfirm}>Confirm reservation</button>
+              <button className="red-btn confirm-btn" onClick={handleConfirm} disabled={saving}>
+                {saving ? "Booking..." : "Confirm reservation"}
+              </button>
             </div>
           </aside>
         </div>

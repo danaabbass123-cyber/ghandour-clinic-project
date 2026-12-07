@@ -1,9 +1,10 @@
 import { useState } from 'react'
 import { useNavigate, useLocation } from 'react-router-dom'
 import useForm from '../../hooks/useForm'
+import { loginUser, signupUser } from '../../utils/storageUtils'
 import './AuthForm.css'
 
-function AuthForm({ users, setUsers, setUser }) {
+function AuthForm({ setUser }) {
   const [tab, setTab] = useState("in")
   const [fieldErrors, setFieldErrors] = useState({})
   const navigate = useNavigate()
@@ -22,13 +23,10 @@ function AuthForm({ users, setUsers, setUser }) {
   const signIn = useForm(
     { phone: "", password: "" },
     async (values) => {
-      // find the user with this phone AND this password
-      const found = users.find((u) => u.phone === values.phone.trim() && u.password === values.password)
-      if (!found) {
-        throw new Error("Wrong phone number or password.")
-      }
+      // the backend checks the phone and password in the database
+      // (if they are wrong, it throws "Wrong phone number or password." and the form shows it)
+      const found = await loginUser(values.phone.trim(), values.password)
       finishSignIn(found)
-      //later call the apis
     }
   )
 
@@ -45,8 +43,6 @@ function AuthForm({ users, setUsers, setUser }) {
         errors.phone = "Phone number is required."
       } else if (!/^\+[1-9]\d{7,14}$/.test(values.phone.trim())) {
         errors.phone = "Use the international format for your phone number, e.g. +96170123456"
-      } else if (users.some((u) => u.phone === values.phone.trim())) {
-        errors.phone = "This phone number already has an account. Sign in instead."
       }
       const p = values.password
       if (p.length < 8 || !/[a-z]/.test(p) || !/[A-Z]/.test(p) || !/[0-9]/.test(p) || !/[^A-Za-z0-9]/.test(p)) {
@@ -61,10 +57,10 @@ function AuthForm({ users, setUsers, setUser }) {
         return
       }
 
-      const newUser = { name: values.name.trim(), phone: values.phone.trim(), password: values.password }
-      setUsers([...users, newUser])
+      // save the new user in the database
+      // (if the phone already has an account, the backend says so and the form shows it)
+      const newUser = await signupUser(values.name.trim(), values.phone.trim(), values.password, values.password2)
       finishSignIn(newUser)
-      //later baamal  call to the apis
     }
   )
 

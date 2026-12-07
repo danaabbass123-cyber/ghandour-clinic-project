@@ -11,15 +11,18 @@ const reasons = [
   { icon: "✕", title: "Cancel easily", text: "Can't make it? Cancel in one click." },
 ]
 
-function Account({ users, setUsers, user, setUser }) {
+function Account({ user, setUser }) {
   const location = useLocation()
   const fromBook = location.state ? location.state.from === "/book" : false
   const [mine, setMine] = useState([])
+  const [loadError, setLoadError] = useState("")
 
-  // getting my app from db
+  // getting my appointments from the db
   useEffect(() => {
     if (user === null) return
-    setMine(getUserBookings(user.phone))
+    getUserBookings(user.id)
+      .then((bookings) => setMine(bookings))
+      .catch((err) => setLoadError(err.message))
   }, [user])
 
   if (user === null) {
@@ -38,7 +41,7 @@ function Account({ users, setUsers, user, setUser }) {
         </section>
 
         <div className="auth-layout">
-          <AuthForm users={users} setUsers={setUsers} setUser={setUser} />
+          <AuthForm setUser={setUser} />
 
           <div className="why-card">
             <h2>Why create an account?</h2>
@@ -63,9 +66,13 @@ function Account({ users, setUsers, user, setUser }) {
   const past = mine.filter((b) => b.dateValue <= today).sort((a, b) => b.dateValue - a.dateValue)
   const firstName = user.name.split(" ")[0]
 
-  function cancelBooking(id) {
-    deleteBooking(id)
-    setMine(mine.filter((b) => b.id !== id))
+  async function cancelBooking(id) {
+    try {
+      await deleteBooking(id)
+      setMine(mine.filter((b) => b.id !== id))
+    } catch (err) {
+      alert(err.message)
+    }
   }
 
   return (
@@ -88,6 +95,7 @@ function Account({ users, setUsers, user, setUser }) {
             <span className="account-number">1</span>
             <h3>My appointments</h3>
           </div>
+          {loadError ? <p className="account-empty">Could not load your appointments: {loadError}</p> : null}
 
           <p className="account-sub first">Upcoming</p>
           {upcoming.length > 0 ? (

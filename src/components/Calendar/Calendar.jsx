@@ -1,10 +1,11 @@
 import { useState } from 'react'
-import { dayNames, monthNames } from '../../data/schedule'
+import { monthNames, toDayString } from '../../data/schedule'
 import './Calendar.css'
 
 const weekDays = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
 
-function Calendar({ availableDays, branch, selectedDate, onSelectDate }) {
+// openDays: the days that still have free appointments, e.g. ["2026-12-08", "2026-12-09"]
+function Calendar({ openDays, selectedDate, onSelectDate }) {
   const today = new Date()
   today.setHours(0, 0, 0, 0)
 
@@ -60,8 +61,7 @@ function Calendar({ availableDays, branch, selectedDate, onSelectDate }) {
           if (date === null) {
             return <span key={index}></span>
           }
-          const workDay = availableDays.find((s) => s.day === dayNames[date.getDay()])
-          const isOpen = workDay && workDay.branch === branch && date > today
+          const isOpen = openDays.includes(toDayString(date)) && date > today
           const isSelected = selectedDate && selectedDate.toDateString() === date.toDateString()
           return (
             <button

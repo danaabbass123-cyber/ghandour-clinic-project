@@ -3,42 +3,62 @@ import PatientForm from '../components/PatientForm/PatientForm'
 import BranchSelect from '../components/BranchSelect/BranchSelect'
 import TimeSlots from '../components/TimeSlots/TimeSlots'
 import AppointmentsTable from '../components/AppointmentsTable/AppointmentsTable'
-import schedule, { dayNames, formatDate } from '../data/schedule'
-import { getBookings, addBooking, deleteBooking } from '../utils/storageUtils'
+import { formatDate, toDayString, fromDayString } from '../data/schedule'
+import { getBookings, getBranchAppointments, addManualBooking, deleteBooking } from '../utils/storageUtils'
 import './Admin.css'
 
 function Admin() {
   const [bookings, setBookings] = useState([])
-
-  // the admin needs all the bookings, so it gets them from the database on mount
-  useEffect(() => {
-    setBookings(getBookings())
-  }, [])
+  const [appointments, setAppointments] = useState([])
 
   const [name, setName] = useState("")
   const [phone, setPhone] = useState("")
   const [branch, setBranch] = useState("")
-  const [dateText, setDateText] = useState("")
+  const [dateText, setDateText] = useState("") // the chosen day, e.g. "2026-12-08"
   const [selectedTime, setSelectedTime] = useState("")
   const [message, setMessage] = useState("")
   const [isError, setIsError] = useState(false)
+  const [saving, setSaving] = useState(false)
 
-  const today = new Date()
-  today.setHours(0, 0, 0, 0)
+  // the admin needs all the bookings, so it gets them from the database
+  function loadBookings() {
+    getBookings()
+      .then((list) => setBookings(list))
+      .catch((err) => showError("Could not load the bookings: " + err.message))
+  }
+
+  // the appointments of the chosen branch, from the database
+  function loadAppointments(theBranch) {
+    if (theBranch === "") {
+      setAppointments([])
+      return
+    }
+    getBranchAppointments(theBranch)
+      .then((list) => setAppointments(list))
+      .catch((err) => showError("Could not load the appointments: " + err.message))
+  }
+
+  // on mount
+  useEffect(() => {
+    loadBookings()
+  }, [])
+
+  useEffect(() => {
+    loadAppointments(branch)
+  }, [branch])
+
+  // the coming days that still have free appointments (for the "Day" list)
+  const today = toDayString(new Date())
   const openDays = []
-  for (let i = 1; i <= 35; i++) {
-    const date = new Date(today.getFullYear(), today.getMonth(), today.getDate() + i)
-    const workDay = schedule.find((s) => s.day === dayNames[date.getDay()])
-    if (workDay && workDay.branch === branch) {
-      openDays.push({ text: formatDate(date), date: date, times: workDay.times })
+  for (const a of appointments) {
+    if (!a.isBooked && a.day > today && !openDays.includes(a.day)) {
+      openDays.push(a.day)
     }
   }
 
-  const chosenDay = openDays.find((d) => d.text === dateText)
-  const times = chosenDay ? chosenDay.times : []
-  const bookedTimes = bookings
-    .filter((b) => b.branch === branch && b.date === dateText)
-    .map((b) => b.time)
+  const dayAppointments = appointments.filter((a) => a.day === dateText)
+  const times = dayAppointments.map((a) => a.time)
+  const bookedTimes = dayAppointments.filter((a) => a.isBooked).map((a) => a.time)
 
   const total = bookings.length
   const nabatieh = bookings.filter((b) => b.branch === "Nabatieh").length
@@ -56,9 +76,15 @@ function Admin() {
     setSelectedTime("")
   }
 
-  function cancelBooking(id) {
-    deleteBooking(id)
-    setBookings(bookings.filter((b) => b.id !== id))
+  async function cancelBooking(id) {
+    try {
+      await deleteBooking(id)
+      setBookings(bookings.filter((b) => b.id !== id))
+      // the time is free again
+      loadAppointments(branch)
+    } catch (err) {
+      showError(err.message)
+    }
   }
 
   function showError(text) {
@@ -66,7 +92,7 @@ function Admin() {
     setIsError(true)
   }
 
-  function handleAdd() {
+  async function handleAdd() {
     if (name.trim() === "" || phone.trim() === "") {
       showError("Enter the patient's name and phone.")
       return
@@ -84,14 +110,25 @@ function Admin() {
       return
     }
 
-    const newBooking = { id: Date.now(), name, phone, branch, date: dateText, dateValue: chosenDay.date, time: selectedTime, source: "Manual" }
-    addBooking(newBooking)
-    setBookings([...bookings, newBooking])
-    setMessage("Appointment added for " + name + ".")
-    setIsError(false)
-    setName("")
-    setPhone("")
-    setSelectedTime("")
+    const appointment = dayAppointments.find((a) => a.time === selectedTime)
+
+    try {
+      setSaving(true)
+      // save the booking in the database
+      await addManualBooking(appointment.id, name.trim(), phone.trim())
+      setMessage("Appointment added for " + name + ".")
+      setIsError(false)
+      setName("")
+      setPhone("")
+      setSelectedTime("")
+    } catch (err) {
+      showError(err.message)
+    } finally {
+      setSaving(false)
+      // get the new lists from the database
+      loadBookings()
+      loadAppointments(branch)
+    }
   }
 
   return (
@@ -133,8 +170,8 @@ function Admin() {
           <p className="admin-label">Day</p>
           <select className="admin-select" value={dateText} onChange={chooseDay} disabled={branch === ""}>
             <option value="">{branch === "" ? "Choose a branch first" : "Choose a day"}</option>
-            {openDays.map((d) => (
-              <option key={d.text} value={d.text}>{d.text}</option>
+            {openDays.map((day) => (
+              <option key={day} value={day}>{formatDate(fromDayString(day))}</option>
             ))}
           </select>
 
@@ -145,7 +182,9 @@ function Admin() {
             <p className="admin-hint">Choose a day to see the free times.</p>
           )}
 
-          <button className="red-btn admin-add-btn" onClick={handleAdd}>Add appointment</button>
+          <button className="red-btn admin-add-btn" onClick={handleAdd} disabled={saving}>
+            {saving ? "Adding..." : "Add appointment"}
+          </button>
           {message ? <p className={isError ? "admin-msg error" : "admin-msg ok"}>{message}</p> : null}
         </aside>
       </div>

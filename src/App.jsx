@@ -29,13 +29,13 @@ function App() {
 
     return (
         <>
-            {isAdmin ? <AdminHeader/> : <Header user={user}/>}
+            {isAdmin ? <AdminHeader setUser={setUser}/> : <Header user={user}/>}
             {loaded ? (
                 <Routes>
                     <Route path="/" element={<Home/>}/>
                     <Route path="/book" element={user ? <Book user={user}/> : <Navigate to="/account" state={{ from: "/book" }}/>}/>
                     <Route path="/account" element={<Account user={user} setUser={setUser}/>}/>
-                    <Route path="/admin" element={<Admin/>}/>
+                    <Route path="/admin" element={user && user.role === "admin" ? <Admin/> : <Navigate to="/account" state={{ from: "/admin" }}/>}/>
                 </Routes>
             ) : null}
             {isAdmin ? <AdminFooter/> : <Footer/>}

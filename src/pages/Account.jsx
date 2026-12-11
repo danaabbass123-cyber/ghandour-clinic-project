@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import AuthForm from '../components/AuthForm/AuthForm'
 import AppointmentCard from '../components/AppointmentCard/AppointmentCard'
-import { getUserBookings, deleteBooking } from '../utils/storageUtils'
+import { getUserBookings, deleteBooking, logoutUser } from '../utils/storageUtils'
 import './Account.css'
 
 const reasons = [
@@ -20,7 +20,7 @@ function Account({ user, setUser }) {
   // getting my appointments from the db
   useEffect(() => {
     if (user === null) return
-    getUserBookings(user.id)
+    getUserBookings()
       .then((bookings) => setMine(bookings))
       .catch((err) => setLoadError(err.message))
   }, [user])
@@ -65,6 +65,15 @@ function Account({ user, setUser }) {
   const upcoming = mine.filter((b) => b.dateValue > today).sort((a, b) => a.dateValue - b.dateValue)
   const past = mine.filter((b) => b.dateValue <= today).sort((a, b) => b.dateValue - a.dateValue)
   const firstName = user.name.split(" ")[0]
+
+  async function logout() {
+    try {
+      await logoutUser()
+    } catch (err) {
+      // even if the server can't be reached, sign out on this side
+    }
+    setUser(null)
+  }
 
   async function cancelBooking(id) {
     try {
@@ -122,7 +131,7 @@ function Account({ user, setUser }) {
             </div>
             <Link className="red-btn" to="/book">Book now</Link>
           </div>
-          <button className="outline-btn logout-btn" onClick={() => setUser(null)}>Log out</button>
+          <button className="outline-btn logout-btn" onClick={logout}>Log out</button>
         </div>
       </div>
     </main>

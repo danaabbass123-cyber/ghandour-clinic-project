@@ -14,7 +14,9 @@ function AuthForm({ setUser }) {
 
   function finishSignIn(theUser) {
     setUser(theUser)
-    if (goBackTo) {
+    if (theUser.role === "admin") {
+      navigate("/admin")
+    } else if (goBackTo && goBackTo !== "/admin") {
       navigate(goBackTo)
     }
   }

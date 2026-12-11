@@ -78,7 +78,7 @@ function Book({ user }) {
     try {
       setSaving(true)
       // save the booking in the database
-      await addBooking(appointment.id, user.id)
+      await addBooking(appointment.id)
       setConfirmed({ name, phone, branch, date: dateText, time: selectedTime })
       setError("")
     } catch (err) {

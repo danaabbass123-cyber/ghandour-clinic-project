@@ -1,8 +1,21 @@
-import { Link } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom'
+import { logoutUser } from '../../utils/storageUtils'
 import logo from '../../assets/logo.png'
 import './AdminHeader.css'
 
-function AdminHeader(){
+function AdminHeader({ setUser }){
+    const navigate = useNavigate()
+
+    async function logout() {
+        try {
+            await logoutUser()
+        } catch (err) {
+            // even if the server can't be reached, sign out on this side
+        }
+        setUser(null)
+        navigate("/")
+    }
+
     return(
         <header className="admin-header">
             <div className="admin-brand">
@@ -10,7 +23,7 @@ function AdminHeader(){
                 <span className="admin-name">GHANDOUR CLINIC</span>
                 <span className="admin-badge">Admin</span>
             </div>
-            <Link className="logout-link" to="/">Log out</Link>
+            <button className="logout-link" onClick={logout}>Log out</button>
         </header>
     )
 }

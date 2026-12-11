@@ -36,6 +36,10 @@
     color: #5d6b6b;
     font-size: 15px;
     text-decoration: none;
+    background: none;
+    border: none;
+    font-family: inherit;
+    cursor: pointer;
 }
 .logout-link:hover {
     color: #e63946;

@@ -11,6 +11,7 @@ const request = async (method, url, body) => {
       method,
       url: `${REACT_APP_API_URL}/api${url}`,
       data: body,
+      withCredentials: true, // send the login cookie (the JWT token) with every request
     })
     return response.data.data
   } catch (error) {
@@ -64,9 +65,9 @@ export const getBookings = async () => {
   return bookings.map(toBooking)
 }
 
-// the patient books online (Book page)
-export const addBooking = async (appointmentId, userId) => {
-  return await request("POST", "/bookings/" + appointmentId, { userId })
+// the patient books online (Book page): the backend knows who it is from the token
+export const addBooking = async (appointmentId) => {
+  return await request("POST", "/bookings/" + appointmentId)
 }
 
 // the admin books for a patient who called or walked in (Admin page)
@@ -74,9 +75,9 @@ export const addManualBooking = async (appointmentId, name, phone) => {
   return await request("POST", "/bookings/manual/" + appointmentId, { name, phone })
 }
 
-// the bookings of the signed in user (Account page)
-export const getUserBookings = async (userId) => {
-  const bookings = await request("GET", "/bookings/user/" + userId)
+// the bookings of the signed in user (Account page): the backend knows who it is from the token
+export const getUserBookings = async () => {
+  const bookings = await request("GET", "/bookings/me")
   return bookings.map(toBooking)
 }
 
@@ -93,6 +94,11 @@ export const signupUser = async (name, phone, password, password2) => {
 
 export const loginUser = async (phone, password) => {
   return await request("POST", "/users/login", { phone, password })
+}
+
+// the backend removes the token cookie
+export const logoutUser = async () => {
+  return await request("POST", "/users/logout")
 }
 
 // The signed in user stays in localStorage, so you stay signed in after a refresh.

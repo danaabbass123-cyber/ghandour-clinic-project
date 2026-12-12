@@ -3,7 +3,7 @@ import { logoutUser } from '../../utils/storageUtils'
 import logo from '../../assets/logo.png'
 import './AdminHeader.css'
 
-function AdminHeader({ setUser }){
+function AdminHeader({ user, setUser }){
     const navigate = useNavigate()
 
     async function logout() {
@@ -13,7 +13,7 @@ function AdminHeader({ setUser }){
             // even if the server can't be reached, sign out on this side
         }
         setUser(null)
-        navigate("/")
+        navigate("/admin/login")
     }
 
     return(
@@ -23,7 +23,7 @@ function AdminHeader({ setUser }){
                 <span className="admin-name">GHANDOUR CLINIC</span>
                 <span className="admin-badge">Admin</span>
             </div>
-            <button className="logout-link" onClick={logout}>Log out</button>
+            {user ? <button className="logout-link" onClick={logout}>Log out</button> : null}
         </header>
     )
 }

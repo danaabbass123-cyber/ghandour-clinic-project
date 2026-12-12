@@ -8,6 +8,8 @@ import Home from "./pages/Home"
 import Book from "./pages/Book"
 import Admin from "./pages/Admin"
 import Account from "./pages/Account"
+import AdminLogin from "./pages/AdminLogin"
+import NoAccess from "./pages/NoAccess"
 import { getUser, saveUser } from "./utils/storageUtils"
 
 function App() {
@@ -25,17 +27,20 @@ function App() {
     }, [user, loaded])
 
     const location = useLocation()
-    const isAdmin = location.pathname === "/admin"
+    // admin header and footer on the admin pages (a signed in patient keeps the normal ones)
+    const isPatient = user !== null && user.role !== "admin"
+    const isAdmin = location.pathname.startsWith("/admin") && !isPatient
 
     return (
         <>
-            {isAdmin ? <AdminHeader setUser={setUser}/> : <Header user={user}/>}
+            {isAdmin ? <AdminHeader user={user} setUser={setUser}/> : <Header user={user}/>}
             {loaded ? (
                 <Routes>
                     <Route path="/" element={<Home/>}/>
                     <Route path="/book" element={user ? <Book user={user}/> : <Navigate to="/account" state={{ from: "/book" }}/>}/>
                     <Route path="/account" element={<Account user={user} setUser={setUser}/>}/>
-                    <Route path="/admin" element={user && user.role === "admin" ? <Admin/> : <Navigate to="/account" state={{ from: "/admin" }}/>}/>
+                    <Route path="/admin" element={isPatient ? <NoAccess/> : user ? <Admin/> : <Navigate to="/admin/login"/>}/>
+                    <Route path="/admin/login" element={isPatient ? <NoAccess/> : user ? <Navigate to="/admin"/> : <AdminLogin setUser={setUser}/>}/>
                 </Routes>
             ) : null}
             {isAdmin ? <AdminFooter/> : <Footer/>}

@@ -1,4 +1,4 @@
-import { useNavigate, useLocation } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom'
 import useForm from '../hooks/useForm'
 import { loginUser, logoutUser } from '../utils/storageUtils'
 import './Account.css'
@@ -10,11 +10,9 @@ const tasks = [
   { icon: "✓", title: "Mark visits as done", text: "So the patient can book their next visit." },
 ]
 
-function AdminLogin({ setUser }) {
+// notice: e.g. "You were signed out because an admin signed in on another device."
+function AdminLogin({ setUser, notice }) {
   const navigate = useNavigate()
-  // e.g. "You were signed out because an admin signed in on another device."
-  const location = useLocation()
-  const notice = location.state ? location.state.message : null
 
   const signIn = useForm(
     { phone: "", password: "" },

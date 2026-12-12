@@ -123,17 +123,18 @@ function Book({ user }) {
         <span className="hero-tag">Online booking</span>
         <h1>Book your <em>appointment</em></h1>
         <p>Fill in your details, choose a branch, then pick a day and time that suits you.</p>
-      </section>
 
-      {activeBooking ? (
-        <div className="active-notice">
-          <p>
-            You already have an appointment on <b>{activeBooking.date}</b> at <b>{activeBooking.time}</b> ({activeBooking.branch} branch).
-            To book another time, cancel it first.
-          </p>
-          <Link className="outline-btn" to="/account">Go to my appointments</Link>
-        </div>
-      ) : null}
+        {/* the patient already has an upcoming appointment (one at a time) */}
+        {activeBooking ? (
+          <div className="active-notice">
+            <p>
+              You already have an appointment on <b>{activeBooking.date}</b> at <b>{activeBooking.time}</b> ({activeBooking.branch} branch).
+              To book another time, cancel it first.
+            </p>
+            <Link className="outline-btn" to="/account">Go to my appointments</Link>
+          </div>
+        ) : null}
+      </section>
 
       <div className="book-layout">
           <div className="book-steps">

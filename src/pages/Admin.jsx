@@ -49,15 +49,20 @@ function Admin() {
   }, [branch])
 
   // the coming days that still have free appointments (for the "Day" list)
-  const today = toDayString(new Date())
+  // today too (for walk-in patients), but only the times that haven't started yet
+  const now = new Date()
+  const today = toDayString(now)
+  const timeNow = String(now.getHours()).padStart(2, "0") + ":" + String(now.getMinutes()).padStart(2, "0")
+  const isLater = (a) => a.day > today || (a.day === today && a.time > timeNow)
+
   const openDays = []
   for (const a of appointments) {
-    if (!a.isBooked && a.day > today && !openDays.includes(a.day)) {
+    if (!a.isBooked && isLater(a) && !openDays.includes(a.day)) {
       openDays.push(a.day)
     }
   }
 
-  const dayAppointments = appointments.filter((a) => a.day === dateText)
+  const dayAppointments = appointments.filter((a) => a.day === dateText && isLater(a))
   const times = dayAppointments.map((a) => a.time)
   const bookedTimes = dayAppointments.filter((a) => a.isBooked).map((a) => a.time)
 
@@ -183,7 +188,7 @@ function Admin() {
             <p className="admin-hint">Choose a branch first to see the open days.</p>
           ) : (
             <div className="admin-calendar">
-              <Calendar openDays={openDays} selectedDate={dateText ? fromDayString(dateText) : null} onSelectDate={chooseDay} />
+              <Calendar openDays={openDays} selectedDate={dateText ? fromDayString(dateText) : null} onSelectDate={chooseDay} allowToday={true} />
             </div>
           )}
 

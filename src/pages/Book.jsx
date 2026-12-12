@@ -89,7 +89,8 @@ function Book({ user }) {
       setSaving(true)
       // save the booking in the database
       await addBooking(appointment.id)
-      setConfirmed({ name, phone, branch, date: dateText, time: selectedTime })
+      // the booking is saved on the signed in account, so confirm with the account's name and phone
+      setConfirmed({ name: user.name, phone: user.phone, branch, date: dateText, time: selectedTime })
       setError("")
     } catch (err) {
       // e.g. someone else booked this time a moment ago

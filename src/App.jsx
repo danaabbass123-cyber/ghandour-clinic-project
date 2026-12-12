@@ -29,6 +29,17 @@ function App() {
     const location = useLocation()
     const navigate = useNavigate()
 
+    // another tab signed in or out: use the same user here (the cookie is shared by all tabs)
+    useEffect(() => {
+        function onStorage(e) {
+            if (e.key === "user") {
+                setUser(getUser())
+            }
+        }
+        window.addEventListener("storage", onStorage)
+        return () => window.removeEventListener("storage", onStorage)
+    }, [])
+
     // the backend ended the session (token expired, or another admin signed in)
     useEffect(() => {
         function onSessionEnded(e) {

@@ -5,6 +5,9 @@ const filters = ["All", "Nabatieh", "Ghaziyeh", "Online", "Manual"]
 
 function AppointmentsTable({ bookings, onCancel, onFulfill }) {
   const [filter, setFilter] = useState("All")
+  // a visit can be marked as done on its day or after it
+  const today = new Date()
+  today.setHours(0, 0, 0, 0)
 
   const shown = bookings.filter((b) => filter === "All" || b.branch === filter || b.source === filter)
 
@@ -59,7 +62,9 @@ function AppointmentsTable({ bookings, onCancel, onFulfill }) {
                 <td>
                   {b.status === "confirmed" ? (
                     <div className="row-actions">
-                      <button className="done-btn" onClick={() => onFulfill(b.id)}>Mark as done</button>
+                      {b.dateValue <= today ? (
+                        <button className="done-btn" onClick={() => onFulfill(b.id)}>Mark as done</button>
+                      ) : null}
                       <button className="cancel-btn" onClick={() => onCancel(b.id)}>Cancel</button>
                     </div>
                   ) : null}

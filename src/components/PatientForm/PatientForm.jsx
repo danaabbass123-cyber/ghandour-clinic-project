@@ -9,7 +9,7 @@ function PatientForm({ name, phone, setName, setPhone }) {
       </label>
       <label>
         Phone number
-        <input type="tel" placeholder="e.g. 76 123 456" value={phone} onChange={(e) => setPhone(e.target.value)} />
+        <input type="tel" placeholder="e.g. +96176123456" value={phone} onChange={(e) => setPhone(e.target.value)} />
       </label>
     </div>
   )

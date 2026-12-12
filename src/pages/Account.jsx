@@ -19,6 +19,9 @@ function Account({ user, setUser }) {
 
   // getting my appointments from the db
   useEffect(() => {
+    // don't show the previous user's appointments
+    setMine([])
+    setLoadError("")
     if (user === null) return
     getUserBookings()
       .then((bookings) => setMine(bookings))

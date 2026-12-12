@@ -21,7 +21,7 @@ const request = async (method, url, body) => {
       throw new Error("Cannot reach the server. Is the backend running?")
     }
     // validation errors come as a list: show the first one
-    const message = Array.isArray(data.error) ? data.error[0].msg : data.message
+    const message = Array.isArray(data.error) ? data.error[0].msg : (data.message || "Server error. Please try again.")
     // the token is missing, expired or replaced (another admin signed in): sign out here too
     if (data.sessionEnded) {
       window.dispatchEvent(new CustomEvent("session-ended", { detail: message }))

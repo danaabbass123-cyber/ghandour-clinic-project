@@ -5,7 +5,8 @@ import './Calendar.css'
 const weekDays = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
 
 // openDays: the days that still have free appointments, e.g. ["2026-12-08", "2026-12-09"]
-function Calendar({ openDays, selectedDate, onSelectDate }) {
+// allowToday: the admin can also book today (walk-in patients)
+function Calendar({ openDays, selectedDate, onSelectDate, allowToday = false }) {
   const today = new Date()
   today.setHours(0, 0, 0, 0)
 
@@ -61,7 +62,7 @@ function Calendar({ openDays, selectedDate, onSelectDate }) {
           if (date === null) {
             return <span key={index}></span>
           }
-          const isOpen = openDays.includes(toDayString(date)) && date > today
+          const isOpen = openDays.includes(toDayString(date)) && (allowToday ? date >= today : date > today)
           const isSelected = selectedDate && selectedDate.toDateString() === date.toDateString()
           return (
             <button

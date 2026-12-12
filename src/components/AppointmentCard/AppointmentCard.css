@@ -52,6 +52,10 @@
   background-color: #f1f3f3;
   color: #7d8a8a;
 }
+.appt-status.missed {
+  background-color: #fdeceb;
+  color: #a32d36;
+}
 .appt-cancel {
   border: 1px solid #f1c3c6;
   background-color: white;

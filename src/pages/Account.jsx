@@ -62,8 +62,10 @@ function Account({ user, setUser }) {
 
   const today = new Date()
   today.setHours(0, 0, 0, 0)
-  const upcoming = mine.filter((b) => b.dateValue > today).sort((a, b) => a.dateValue - b.dateValue)
-  const past = mine.filter((b) => b.dateValue <= today).sort((a, b) => b.dateValue - a.dateValue)
+  // upcoming = not fulfilled yet and from today on; the rest are past visits (done or missed)
+  const isUpcoming = (b) => b.status === "confirmed" && b.dateValue >= today
+  const upcoming = mine.filter(isUpcoming).sort((a, b) => a.dateValue - b.dateValue)
+  const past = mine.filter((b) => !isUpcoming(b)).sort((a, b) => b.dateValue - a.dateValue)
   const firstName = user.name.split(" ")[0]
 
   async function logout() {

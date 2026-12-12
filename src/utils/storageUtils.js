@@ -38,6 +38,7 @@ const toBooking = (b) => {
     dateValue: day,
     time: b.appointment_id.starttime,
     source: b.source,
+    status: b.status, // "confirmed" (not fulfilled yet) or "fulfilled" (the patient came)
   }
 }
 
@@ -84,6 +85,11 @@ export const getUserBookings = async () => {
 // cancel a booking (Account and Admin pages)
 export const deleteBooking = async (id) => {
   return await request("PATCH", "/bookings/" + id + "/cancel")
+}
+
+// the admin marks a visit as done (Admin page)
+export const fulfillBooking = async (id) => {
+  return await request("PATCH", "/bookings/" + id + "/fulfill")
 }
 
 // ---------- users ----------

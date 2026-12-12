@@ -15,7 +15,9 @@ function AppointmentCard({ booking, past, onCancel }) {
         <p>{booking.branch} branch</p>
       </div>
       {past ? (
-        <span className="appt-status done">Completed</span>
+        booking.status === "fulfilled"
+          ? <span className="appt-status done">Done</span>
+          : <span className="appt-status missed">Missed</span>
       ) : (
         <>
           <span className="appt-status up">Upcoming</span>

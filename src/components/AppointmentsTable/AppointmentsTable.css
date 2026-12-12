@@ -51,6 +51,38 @@
   background-color: #fdeceb;
   color: #a32d36;
 }
+.status {
+  font-size: 12px;
+  padding: 3px 10px;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+.status.upcoming {
+  background-color: #fff4e0;
+  color: #8a5a00;
+}
+.status.done {
+  background-color: #f1f3f3;
+  color: #7d8a8a;
+}
+.row-actions {
+  display: flex;
+  gap: 6px;
+}
+.done-btn {
+  border: 1px solid #bfdcd7;
+  background-color: white;
+  color: #264b48;
+  border-radius: 20px;
+  padding: 5px 14px;
+  font-family: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.done-btn:hover {
+  background-color: #eaf3f1;
+}
 .cancel-btn {
   border: 1px solid #f1c3c6;
   background-color: white;

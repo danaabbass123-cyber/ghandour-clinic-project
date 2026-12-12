@@ -3,7 +3,7 @@ import './AppointmentsTable.css'
 
 const filters = ["All", "Nabatieh", "Ghaziyeh", "Online", "Manual"]
 
-function AppointmentsTable({ bookings, onCancel }) {
+function AppointmentsTable({ bookings, onCancel, onFulfill }) {
   const [filter, setFilter] = useState("All")
 
   const shown = bookings.filter((b) => filter === "All" || b.branch === filter || b.source === filter)
@@ -31,13 +31,14 @@ function AppointmentsTable({ bookings, onCancel }) {
             <th>Date</th>
             <th>Time</th>
             <th>Source</th>
+            <th>Status</th>
             <th></th>
           </tr>
         </thead>
         <tbody>
           {shown.length === 0 ? (
             <tr>
-              <td colSpan="7" className="table-empty">No appointments here yet.</td>
+              <td colSpan="8" className="table-empty">No appointments here yet.</td>
             </tr>
           ) : (
             shown.map((b) => (
@@ -51,7 +52,17 @@ function AppointmentsTable({ bookings, onCancel }) {
                   <span className={b.source === "Online" ? "source online" : "source manual"}>{b.source}</span>
                 </td>
                 <td>
-                  <button className="cancel-btn" onClick={() => onCancel(b.id)}>Cancel</button>
+                  <span className={b.status === "fulfilled" ? "status done" : "status upcoming"}>
+                    {b.status === "fulfilled" ? "Done" : "Not done yet"}
+                  </span>
+                </td>
+                <td>
+                  {b.status === "confirmed" ? (
+                    <div className="row-actions">
+                      <button className="done-btn" onClick={() => onFulfill(b.id)}>Mark as done</button>
+                      <button className="cancel-btn" onClick={() => onCancel(b.id)}>Cancel</button>
+                    </div>
+                  ) : null}
                 </td>
               </tr>
             ))

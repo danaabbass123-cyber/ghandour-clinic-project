@@ -5,7 +5,7 @@ import BranchSelect from '../components/BranchSelect/BranchSelect'
 import Calendar from '../components/Calendar/Calendar'
 import TimeSlots from '../components/TimeSlots/TimeSlots'
 import { formatDate, toDayString } from '../data/schedule'
-import { getBranchAppointments, addBooking } from '../utils/storageUtils'
+import { getBranchAppointments, addBooking, getUserBookings } from '../utils/storageUtils'
 import './Book.css'
 
 function Book({ user }) {
@@ -18,6 +18,16 @@ function Book({ user }) {
   const [error, setError] = useState("")
   const [appointments, setAppointments] = useState([])
   const [saving, setSaving] = useState(false)
+  const [activeBooking, setActiveBooking] = useState(null) // an upcoming appointment the patient already has
+
+  // a patient can only have one upcoming (not fulfilled) appointment
+  useEffect(() => {
+    const today = new Date()
+    today.setHours(0, 0, 0, 0)
+    getUserBookings()
+      .then((list) => setActiveBooking(list.find((b) => b.status === "confirmed" && b.dateValue >= today) || null))
+      .catch(() => setActiveBooking(null))
+  }, [])
 
   // get the appointments of the chosen branch from the database
   function loadAppointments(theBranch) {
@@ -114,6 +124,16 @@ function Book({ user }) {
         <p>Fill in your details, choose a branch, then pick a day and time that suits you.</p>
       </section>
 
+      {activeBooking ? (
+        <div className="active-notice">
+          <p>
+            You already have an appointment on <b>{activeBooking.date}</b> at <b>{activeBooking.time}</b> ({activeBooking.branch} branch).
+            To book another time, cancel it first.
+          </p>
+          <Link className="outline-btn" to="/account">Go to my appointments</Link>
+        </div>
+      ) : null}
+
       <div className="book-layout">
           <div className="book-steps">
             <div className="step-card">
@@ -167,7 +187,7 @@ function Book({ user }) {
 
               {error ? <p className="error">{error}</p> : null}
 
-              <button className="red-btn confirm-btn" onClick={handleConfirm} disabled={saving}>
+              <button className="red-btn confirm-btn" onClick={handleConfirm} disabled={saving || activeBooking !== null}>
                 {saving ? "Booking..." : "Confirm reservation"}
               </button>
             </div>

@@ -4,7 +4,7 @@ import BranchSelect from '../components/BranchSelect/BranchSelect'
 import TimeSlots from '../components/TimeSlots/TimeSlots'
 import AppointmentsTable from '../components/AppointmentsTable/AppointmentsTable'
 import { formatDate, toDayString, fromDayString } from '../data/schedule'
-import { getBookings, getBranchAppointments, addManualBooking, deleteBooking } from '../utils/storageUtils'
+import { getBookings, getBranchAppointments, addManualBooking, deleteBooking, fulfillBooking } from '../utils/storageUtils'
 import './Admin.css'
 
 function Admin() {
@@ -87,6 +87,16 @@ function Admin() {
     }
   }
 
+  // the patient came: mark the visit as done (fulfilled)
+  async function markDone(id) {
+    try {
+      await fulfillBooking(id)
+      loadBookings()
+    } catch (err) {
+      showError(err.message)
+    }
+  }
+
   function showError(text) {
     setMessage(text)
     setIsError(true)
@@ -152,7 +162,7 @@ function Admin() {
             <span className="admin-number">1</span>
             <h3>All appointments</h3>
           </div>
-          <AppointmentsTable bookings={bookings} onCancel={cancelBooking} />
+          <AppointmentsTable bookings={bookings} onCancel={cancelBooking} onFulfill={markDone} />
         </div>
 
         <aside className="admin-card">

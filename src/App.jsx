@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react"
-import { Routes, Route, Navigate, useLocation } from "react-router-dom"
+import { Routes, Route, Navigate, useLocation, useNavigate } from "react-router-dom"
 import Header from "./components/Header/Header"
 import Footer from "./components/Footer/Footer"
 import AdminHeader from "./components/AdminHeader/AdminHeader"
@@ -27,6 +27,19 @@ function App() {
     }, [user, loaded])
 
     const location = useLocation()
+    const navigate = useNavigate()
+
+    // the backend ended the session (token expired, or another admin signed in)
+    useEffect(() => {
+        function onSessionEnded(e) {
+            setUser(null)
+            if (window.location.pathname.startsWith("/admin")) {
+                navigate("/admin/login", { state: { message: e.detail } })
+            }
+        }
+        window.addEventListener("session-ended", onSessionEnded)
+        return () => window.removeEventListener("session-ended", onSessionEnded)
+    }, [navigate])
     // admin header and footer on the admin pages (a signed in patient keeps the normal ones)
     const isPatient = user !== null && user.role !== "admin"
     const isAdmin = location.pathname.startsWith("/admin") && !isPatient

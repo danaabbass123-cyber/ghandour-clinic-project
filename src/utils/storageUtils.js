@@ -22,6 +22,10 @@ const request = async (method, url, body) => {
     }
     // validation errors come as a list: show the first one
     const message = Array.isArray(data.error) ? data.error[0].msg : data.message
+    // the token is missing, expired or replaced (another admin signed in): sign out here too
+    if (data.sessionEnded) {
+      window.dispatchEvent(new CustomEvent("session-ended", { detail: message }))
+    }
     throw new Error(message)
   }
 }

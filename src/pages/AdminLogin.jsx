@@ -1,4 +1,4 @@
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, useLocation } from 'react-router-dom'
 import useForm from '../hooks/useForm'
 import { loginUser, logoutUser } from '../utils/storageUtils'
 import './Account.css'
@@ -12,6 +12,9 @@ const tasks = [
 
 function AdminLogin({ setUser }) {
   const navigate = useNavigate()
+  // e.g. "You were signed out because an admin signed in on another device."
+  const location = useLocation()
+  const notice = location.state ? location.state.message : null
 
   const signIn = useForm(
     { phone: "", password: "" },
@@ -51,7 +54,7 @@ function AdminLogin({ setUser }) {
             <button type="submit" className="red-btn auth-btn" disabled={signIn.loading}>
               {signIn.loading ? "Signing in..." : "Sign in"}
             </button>
-            <p className="auth-msg">{signIn.error}</p>
+            <p className="auth-msg">{signIn.error ? signIn.error : notice}</p>
           </form>
         </div>
 

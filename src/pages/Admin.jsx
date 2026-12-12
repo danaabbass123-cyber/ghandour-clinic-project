@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import PatientForm from '../components/PatientForm/PatientForm'
 import BranchSelect from '../components/BranchSelect/BranchSelect'
 import TimeSlots from '../components/TimeSlots/TimeSlots'
+import Calendar from '../components/Calendar/Calendar'
 import AppointmentsTable from '../components/AppointmentsTable/AppointmentsTable'
 import { formatDate, toDayString, fromDayString } from '../data/schedule'
 import { getBookings, getBranchAppointments, addManualBooking, deleteBooking, fulfillBooking } from '../utils/storageUtils'
@@ -71,8 +72,8 @@ function Admin() {
     setMessage("")
   }
 
-  function chooseDay(e) {
-    setDateText(e.target.value)
+  function chooseDay(date) {
+    setDateText(toDayString(date))
     setSelectedTime("")
   }
 
@@ -178,16 +179,20 @@ function Admin() {
           <BranchSelect branch={branch} onSelectBranch={chooseBranch} compact={true} />
 
           <p className="admin-label">Day</p>
-          <select className="admin-select" value={dateText} onChange={chooseDay} disabled={branch === ""}>
-            <option value="">{branch === "" ? "Choose a branch first" : "Choose a day"}</option>
-            {openDays.map((day) => (
-              <option key={day} value={day}>{formatDate(fromDayString(day))}</option>
-            ))}
-          </select>
+          {branch === "" ? (
+            <p className="admin-hint">Choose a branch first to see the open days.</p>
+          ) : (
+            <div className="admin-calendar">
+              <Calendar openDays={openDays} selectedDate={dateText ? fromDayString(dateText) : null} onSelectDate={chooseDay} />
+            </div>
+          )}
 
           <p className="admin-label">Time</p>
           {dateText ? (
-            <TimeSlots times={times} bookedTimes={bookedTimes} selectedTime={selectedTime} onSelectTime={setSelectedTime} />
+            <>
+              <p className="admin-hint">{formatDate(fromDayString(dateText))}</p>
+              <TimeSlots times={times} bookedTimes={bookedTimes} selectedTime={selectedTime} onSelectTime={setSelectedTime} />
+            </>
           ) : (
             <p className="admin-hint">Choose a day to see the free times.</p>
           )}

@@ -1,5 +1,4 @@
-// The weekly schedule (which branch is open on which day, and the times) is now in the database.
-// The backend creates the appointments from it: see ghandour-clinic-backend/seed.js
+
 
 export const dayNames = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"]
 export const monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
